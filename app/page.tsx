@@ -1,103 +1,250 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+import React, { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import { ChevronRight, ChevronLeft, RotateCcw, BookOpen } from 'lucide-react';
+import { vocabulary, type Vocabulary } from '@/vocabulary';
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+const DutchFlashcards = () => {
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [showAnswer, setShowAnswer] = useState(false);
+  const [masteredWords, setMasteredWords] = useState(new Set<string>());
+
+  const categories = Object.keys(vocabulary);
+  const currentWords = selectedCategory ? vocabulary[selectedCategory] : [];
+  const currentCard = currentWords[currentIndex];
+
+  const totalWords = Object.values(vocabulary).reduce((sum, words) => sum + words.length, 0);
+  const progressPercent = (masteredWords.size / totalWords) * 100;
+
+  const handleNext = () => {
+    if (currentIndex < currentWords.length - 1) {
+      setCurrentIndex(currentIndex + 1);
+      setShowAnswer(false);
+    }
+  };
+
+  const handlePrevious = () => {
+    if (currentIndex > 0) {
+      setCurrentIndex(currentIndex - 1);
+      setShowAnswer(false);
+    }
+  };
+
+  const handleMastered = () => {
+    const wordKey = `${selectedCategory}-${currentIndex}`;
+    setMasteredWords(new Set([...masteredWords, wordKey]));
+    handleNext();
+  };
+
+  const resetProgress = () => {
+    setMasteredWords(new Set());
+  };
+
+  const isWordMastered = () => {
+    const wordKey = `${selectedCategory}-${currentIndex}`;
+    return masteredWords.has(wordKey);
+  };
+
+  if (!selectedCategory) {
+    return (
+      <div className="h-screen bg-gradient-to-br from-orange-50 to-blue-50 flex flex-col">
+        {/* Header - Fixed */}
+        <div className="flex-shrink-0 p-2 sm:p-4">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-2 sm:mb-4">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-800 mb-1">
+                Leer Nederlands 🇳🇱
+              </h1>
+              <p className="text-xs sm:text-sm text-gray-600">1000 meest gebruikte woorden</p>
+              <div className="mt-1 sm:mt-2">
+                <Progress value={progressPercent} className="h-1.5 sm:h-2" />
+                <p className="text-xs text-gray-600 mt-1">
+                  {masteredWords.size} van {totalWords} woorden beheerst
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        {/* Categories - Scrollable */}
+        <div className="flex-1 overflow-y-auto px-2 sm:px-4 pb-2 min-h-0">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3">
+              {categories.map((category) => {
+                const categoryWords = vocabulary[category as keyof Vocabulary];
+                const masteredCount = categoryWords.filter((_, idx) => 
+                  masteredWords.has(`${category}-${idx}`)
+                ).length;
+                
+                return (
+                  <Card
+                    key={category}
+                    className="cursor-pointer hover:shadow-lg transition-shadow"
+                    onClick={() => {
+                      setSelectedCategory(category);
+                      setCurrentIndex(0);
+                      setShowAnswer(false);
+                    }}
+                  >
+                    <CardHeader className="pb-1 p-3 sm:p-4">
+                      <CardTitle className="flex items-center justify-between text-xs sm:text-sm">
+                        <span className="truncate">{category}</span>
+                        <BookOpen className="w-3 h-3 sm:w-4 sm:h-4 text-orange-500 flex-shrink-0" />
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-0 p-3 sm:p-4">
+                      <p className="text-xs text-gray-600 mb-1">
+                        {categoryWords.length} woorden
+                      </p>
+                      <Progress 
+                        value={(masteredCount / categoryWords.length) * 100} 
+                        className="h-1"
+                      />
+                      <p className="text-xs text-gray-500 mt-1">
+                        {masteredCount} beheerst
+                      </p>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+
+            {masteredWords.size > 0 && (
+              <div className="text-center mt-3 sm:mt-4">
+                <Button onClick={resetProgress} variant="outline" size="sm" className="text-xs">
+                  <RotateCcw className="w-3 h-3 mr-1" />
+                  Reset Voortgang
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-screen bg-gradient-to-br from-orange-50 to-blue-50 flex flex-col">
+      {/* Header - Fixed */}
+      <div className="flex-shrink-0 p-2 sm:p-4">
+        <div className="max-w-4xl mx-auto">
+          <Button
+            onClick={() => setSelectedCategory(null)}
+            variant="ghost"
+            className="mb-1 sm:mb-2 text-xs sm:text-sm"
+          >
+            ← Terug
+          </Button>
+          <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-800 truncate">{selectedCategory}</h2>
+          <p className="text-xs sm:text-sm text-gray-600">
+            Woord {currentIndex + 1} van {currentWords.length}
+          </p>
+        </div>
+      </div>
+
+      {/* Main Content - Flexible */}
+      <div className="flex-1 flex flex-col px-2 sm:px-4 pb-2 min-h-0">
+        <div className="max-w-4xl mx-auto flex-1 flex flex-col min-h-0">
+          {/* Flashcard - Takes available space */}
+          <div className="flex-1 flex flex-col min-h-0 mb-2 sm:mb-3">
+            <Card className="flex-1 flex flex-col min-h-0">
+              <CardContent className="flex-1 flex flex-col justify-center p-2 sm:p-4 lg:p-6 min-h-0">
+                <div className="text-center space-y-2 sm:space-y-3 max-h-full overflow-y-auto">
+                  {/* Word */}
+                  <div className="flex-shrink-0">
+                    <h3 className="text-lg sm:text-xl lg:text-2xl xl:text-3xl font-bold text-gray-800 mb-1 sm:mb-2 break-words leading-tight">
+                      {currentCard.word}
+                    </h3>
+                    {isWordMastered() && (
+                      <span className="inline-block bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">
+                        ✓ Beheerst
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Sentence */}
+                  <div className="flex-shrink-0 border-t border-gray-200 pt-2 sm:pt-3">
+                    <p className="text-xs sm:text-sm lg:text-base text-gray-700 italic break-words leading-relaxed">
+                      {currentCard.sentence}
+                    </p>
+                  </div>
+
+                  {/* Answer Section */}
+                  {showAnswer ? (
+                    <div className="flex-shrink-0 space-y-2 animate-in fade-in duration-300">
+                      <div className="bg-blue-50 p-2 sm:p-3 rounded-lg">
+                        <p className="text-xs sm:text-sm font-semibold text-blue-900 break-words">
+                          {currentCard.translation}
+                        </p>
+                      </div>
+                      <div className="bg-gray-50 p-2 sm:p-3 rounded-lg">
+                        <p className="text-xs sm:text-sm text-gray-700 break-words">
+                          {currentCard.sentenceEn}
+                        </p>
+                      </div>
+                      {!isWordMastered() && (
+                        <Button
+                          onClick={handleMastered}
+                          className="bg-green-600 hover:bg-green-700 text-xs"
+                          size="sm"
+                        >
+                          Ik beheers dit woord ✓
+                        </Button>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="flex-shrink-0">
+                      <Button
+                        onClick={() => setShowAnswer(true)}
+                        size="sm"
+                        className="bg-orange-500 hover:bg-orange-600 text-xs sm:text-sm"
+                      >
+                        Toon antwoord
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Navigation - Fixed at bottom */}
+          <div className="flex-shrink-0 space-y-2">
+            <div className="flex justify-between">
+              <Button
+                onClick={handlePrevious}
+                disabled={currentIndex === 0}
+                variant="outline"
+                size="sm"
+                className="text-xs"
+              >
+                <ChevronLeft className="w-3 h-3 mr-1" />
+                Vorige
+              </Button>
+              <Button
+                onClick={handleNext}
+                disabled={currentIndex === currentWords.length - 1}
+                variant="outline"
+                size="sm"
+                className="text-xs"
+              >
+                Volgende
+                <ChevronRight className="w-3 h-3 ml-1" />
+              </Button>
+            </div>
+            <Progress 
+              value={((currentIndex + 1) / currentWords.length) * 100} 
+              className="h-1"
+            />
+          </div>
+        </div>
+      </div>
     </div>
   );
-}
+};
+
+export default DutchFlashcards;
