@@ -189,5 +189,22 @@ export const vocabulary: Vocabulary = {
     { word: "Kun je dat herhalen?", translation: "Can you repeat that?", sentence: "Kun je dat herhalen?", sentenceEn: "Can you repeat that?" },
     { word: "Spreek je Engels?", translation: "Do you speak English?", sentence: "Spreek je Engels?", sentenceEn: "Do you speak English?" },
     { word: "Ik spreek een beetje Nederlands", translation: "I speak a little Dutch", sentence: "Ik spreek een beetje Nederlands.", sentenceEn: "I speak a little Dutch." }
+  ],
+  "Werk en Beroepen": [
+    { word: "werk", translation: "work", sentence: "Ik ga naar mijn werk.", sentenceEn: "I'm going to my work." },
+    { word: "baan", translation: "job", sentence: "Ik heb een nieuwe baan.", sentenceEn: "I have a new job." },
+    { word: "kantoor", translation: "office", sentence: "Ik werk in een kantoor.", sentenceEn: "I work in an office." },
+    { word: "dokter", translation: "doctor", sentence: "De dokter helpt patiënten.", sentenceEn: "The doctor helps patients." },
+    { word: "leraar", translation: "teacher", sentence: "Mijn leraar is erg aardig.", sentenceEn: "My teacher is very kind." },
+    { word: "kok", translation: "chef", sentence: "De kok maakt heerlijk eten.", sentenceEn: "The chef makes delicious food." },
+    { word: "politie", translation: "police", sentence: "De politie houdt de stad veilig.", sentenceEn: "The police keep the city safe." },
+    { word: "brandweer", translation: "fire department", sentence: "De brandweer blust branden.", sentenceEn: "The fire department puts out fires." },
+    { word: "verpleegster", translation: "nurse", sentence: "De verpleegster zorgt voor patiënten.", sentenceEn: "The nurse takes care of patients." },
+    { word: "ingenieur", translation: "engineer", sentence: "Hij is een goede ingenieur.", sentenceEn: "He is a good engineer." },
+    { word: "advocaat", translation: "lawyer", sentence: "De advocaat verdedigt zijn cliënt.", sentenceEn: "The lawyer defends his client." },
+    { word: "architect", translation: "architect", sentence: "De architect ontwerpt gebouwen.", sentenceEn: "The architect designs buildings." },
+    { word: "journalist", translation: "journalist", sentence: "De journalist schrijft artikelen.", sentenceEn: "The journalist writes articles." },
+    { word: "muzikant", translation: "musician", sentence: "Hij is een bekende muzikant.", sentenceEn: "He is a famous musician." },
+    { word: "kunstenaar", translation: "artist", sentence: "De kunstenaar schildert mooie schilderijen.", sentenceEn: "The artist paints beautiful paintings." }
   ]
 };
