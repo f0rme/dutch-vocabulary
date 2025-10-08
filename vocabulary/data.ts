@@ -136,6 +136,28 @@ export const vocabulary: Vocabulary = {
     { word: "nieuw", translation: "new", sentence: "Ik heb een nieuwe fiets.", sentenceEn: "I have a new bike." },
     { word: "warm", translation: "warm", sentence: "Het is warm vandaag.", sentenceEn: "It's warm today." }
   ],
+  "Tegenstellingen": [
+    { word: "groot - klein", translation: "big - small", sentence: "De hond is groot, de kat is klein.", sentenceEn: "The dog is big, the cat is small." },
+    { word: "veel - weinig", translation: "many - few", sentence: "Er zijn veel mensen, maar weinig auto's.", sentenceEn: "There are many people, but few cars." },
+    { word: "hard - zacht", translation: "hard - soft", sentence: "De steen is hard, het kussen is zacht.", sentenceEn: "The stone is hard, the pillow is soft." },
+    { word: "nat - droog", translation: "wet - dry", sentence: "Na de regen is alles nat, nu is het droog.", sentenceEn: "After the rain everything is wet, now it's dry." },
+    { word: "warm - koud", translation: "warm - cold", sentence: "De thee is warm, het ijs is koud.", sentenceEn: "The tea is warm, the ice is cold." },
+    { word: "hoog - laag", translation: "high - low", sentence: "De berg is hoog, de vallei is laag.", sentenceEn: "The mountain is high, the valley is low." },
+    { word: "lang - kort", translation: "long - short", sentence: "De film is lang, de pauze is kort.", sentenceEn: "The movie is long, the break is short." },
+    { word: "breed - smal", translation: "wide - narrow", sentence: "De straat is breed, het pad is smal.", sentenceEn: "The street is wide, the path is narrow." },
+    { word: "dik - dun", translation: "thick - thin", sentence: "Het boek is dik, het papier is dun.", sentenceEn: "The book is thick, the paper is thin." },
+    { word: "zwaar - licht", translation: "heavy - light", sentence: "De steen is zwaar, de veer is licht.", sentenceEn: "The stone is heavy, the feather is light." },
+    { word: "snel - langzaam", translation: "fast - slow", sentence: "De auto is snel, de schildpad is langzaam.", sentenceEn: "The car is fast, the turtle is slow." },
+    { word: "sterk - zwak", translation: "strong - weak", sentence: "Hij is sterk, zij voelt zich zwak.", sentenceEn: "He is strong, she feels weak." },
+    { word: "rijk - arm", translation: "rich - poor", sentence: "Hij is rijk, zij is arm.", sentenceEn: "He is rich, she is poor." },
+    { word: "vol - leeg", translation: "full - empty", sentence: "Het glas is vol, de fles is leeg.", sentenceEn: "The glass is full, the bottle is empty." },
+    { word: "open - dicht", translation: "open - closed", sentence: "De deur is open, het raam is dicht.", sentenceEn: "The door is open, the window is closed." },
+    { word: "schoon - vuil", translation: "clean - dirty", sentence: "Het huis is schoon, de auto is vuil.", sentenceEn: "The house is clean, the car is dirty." },
+    { word: "makkelijk - moeilijk", translation: "easy - difficult", sentence: "De vraag is makkelijk, het antwoord is moeilijk.", sentenceEn: "The question is easy, the answer is difficult." },
+    { word: "goedkoop - duur", translation: "cheap - expensive", sentence: "Dit is goedkoop, dat is duur.", sentenceEn: "This is cheap, that is expensive." },
+    { word: "dichtbij - ver", translation: "near - far", sentence: "De winkel is dichtbij, het station is ver.", sentenceEn: "The shop is near, the station is far." },
+    { word: "binnen - buiten", translation: "inside - outside", sentence: "Ik ben binnen, hij is buiten.", sentenceEn: "I am inside, he is outside." }
+  ],
   "Dagelijks Leven": [
     { word: "werken", translation: "to work", sentence: "Ik werk in een kantoor.", sentenceEn: "I work in an office." },
     { word: "slapen", translation: "to sleep", sentence: "Ik ga om tien uur slapen.", sentenceEn: "I go to sleep at ten o'clock." },

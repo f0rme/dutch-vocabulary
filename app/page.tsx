@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { ChevronRight, ChevronLeft, RotateCcw, BookOpen } from 'lucide-react';
+import { ChevronRight, ChevronLeft, RotateCcw, BookOpen, Languages } from 'lucide-react';
 import { vocabulary, type Vocabulary } from '@/vocabulary';
 
 const DutchFlashcards = () => {
@@ -12,6 +12,7 @@ const DutchFlashcards = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
   const [masteredWords, setMasteredWords] = useState(new Set<string>());
+  const [learningMode, setLearningMode] = useState<'dutch-to-english' | 'english-to-dutch'>('dutch-to-english');
 
   const categories = Object.keys(vocabulary);
   const currentWords = selectedCategory ? vocabulary[selectedCategory] : [];
@@ -44,6 +45,11 @@ const DutchFlashcards = () => {
     setMasteredWords(new Set());
   };
 
+  const toggleLearningMode = () => {
+    setLearningMode(prev => prev === 'dutch-to-english' ? 'english-to-dutch' : 'dutch-to-english');
+    setShowAnswer(false); // Reset answer when switching modes
+  };
+
   const isWordMastered = () => {
     const wordKey = `${selectedCategory}-${currentIndex}`;
     return masteredWords.has(wordKey);
@@ -56,10 +62,26 @@ const DutchFlashcards = () => {
         <div className="flex-shrink-0 p-2 sm:p-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-2 sm:mb-4">
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-800 mb-1">
-                Leer Nederlands 🇳🇱
-              </h1>
-              <p className="text-xs sm:text-sm text-gray-600">1000 meest gebruikte woorden</p>
+              <div className="flex justify-center items-center gap-2 mb-2">
+                <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-800">
+                  Leer Nederlands 🇳🇱
+                </h1>
+                <Button
+                  onClick={toggleLearningMode}
+                  variant="outline"
+                  size="sm"
+                  className="text-xs flex items-center gap-1"
+                >
+                  <Languages className="w-3 h-3" />
+                  {learningMode === 'dutch-to-english' ? 'NL→EN' : 'EN→NL'}
+                </Button>
+              </div>
+              <p className="text-xs sm:text-sm text-gray-600">
+                {learningMode === 'dutch-to-english' 
+                  ? '1000 meest gebruikte woorden (Nederlands → Engels)' 
+                  : '1000 most used words (English → Dutch)'
+                }
+              </p>
               <div className="mt-1 sm:mt-2">
                 <Progress value={progressPercent} className="h-1.5 sm:h-2" />
                 <p className="text-xs text-gray-600 mt-1">
@@ -132,13 +154,24 @@ const DutchFlashcards = () => {
       {/* Header - Fixed */}
       <div className="flex-shrink-0 p-2 sm:p-4">
         <div className="max-w-4xl mx-auto">
-          <Button
-            onClick={() => setSelectedCategory(null)}
-            variant="ghost"
-            className="mb-1 sm:mb-2 text-xs sm:text-sm"
-          >
-            ← Terug
-          </Button>
+          <div className="flex justify-between items-center mb-1 sm:mb-2">
+            <Button
+              onClick={() => setSelectedCategory(null)}
+              variant="ghost"
+              className="text-xs sm:text-sm"
+            >
+              ← Terug
+            </Button>
+            <Button
+              onClick={toggleLearningMode}
+              variant="outline"
+              size="sm"
+              className="text-xs flex items-center gap-1"
+            >
+              <Languages className="w-3 h-3" />
+              {learningMode === 'dutch-to-english' ? 'NL→EN' : 'EN→NL'}
+            </Button>
+          </div>
           <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-800 truncate">{selectedCategory}</h2>
           <p className="text-xs sm:text-sm text-gray-600">
             Woord {currentIndex + 1} van {currentWords.length}
@@ -157,7 +190,7 @@ const DutchFlashcards = () => {
                   {/* Word */}
                   <div className="flex-shrink-0">
                     <h3 className="text-lg sm:text-xl lg:text-2xl xl:text-3xl font-bold text-gray-800 mb-1 sm:mb-2 break-words leading-tight">
-                      {currentCard.word}
+                      {learningMode === 'dutch-to-english' ? currentCard.word : currentCard.translation}
                     </h3>
                     {isWordMastered() && (
                       <span className="inline-block bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">
@@ -169,7 +202,7 @@ const DutchFlashcards = () => {
                   {/* Sentence */}
                   <div className="flex-shrink-0 border-t border-gray-200 pt-2 sm:pt-3">
                     <p className="text-xs sm:text-sm lg:text-base text-gray-700 italic break-words leading-relaxed">
-                      {currentCard.sentence}
+                      {learningMode === 'dutch-to-english' ? currentCard.sentence : currentCard.sentenceEn}
                     </p>
                   </div>
 
@@ -178,12 +211,12 @@ const DutchFlashcards = () => {
                     <div className="flex-shrink-0 space-y-2 animate-in fade-in duration-300">
                       <div className="bg-blue-50 p-2 sm:p-3 rounded-lg">
                         <p className="text-xs sm:text-sm font-semibold text-blue-900 break-words">
-                          {currentCard.translation}
+                          {learningMode === 'dutch-to-english' ? currentCard.translation : currentCard.word}
                         </p>
                       </div>
                       <div className="bg-gray-50 p-2 sm:p-3 rounded-lg">
                         <p className="text-xs sm:text-sm text-gray-700 break-words">
-                          {currentCard.sentenceEn}
+                          {learningMode === 'dutch-to-english' ? currentCard.sentenceEn : currentCard.sentence}
                         </p>
                       </div>
                       {!isWordMastered() && (
